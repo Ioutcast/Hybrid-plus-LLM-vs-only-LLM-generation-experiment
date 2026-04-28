@@ -1,0 +1,32 @@
+[
+  {
+    "run": 1,
+    "http_code": 402,
+    "seconds": 0.961,
+    "message": "Insufficient Balance"
+  },
+  {
+    "run": 2,
+    "http_code": 402,
+    "seconds": 0.85,
+    "message": "Insufficient Balance"
+  },
+  {
+    "run": 3,
+    "http_code": 402,
+    "seconds": 0.848,
+    "message": "Insufficient Balance"
+  },
+  {
+    "run": 4,
+    "http_code": 402,
+    "seconds": 0.879,
+    "message": "Insufficient Balance"
+  },
+  {
+    "run": 5,
+    "http_code": 402,
+    "seconds": 0.848,
+    "message": "Insufficient Balance"
+  }
+]

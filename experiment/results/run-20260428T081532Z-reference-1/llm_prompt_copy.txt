@@ -1,0 +1,49 @@
+Необходимо реализовать модуль согласования заявок (Request Approval Module) для backend-приложения на Java 17+ / Spring Boot 3 (или согласованно Java 11 / Spring Boot 2.7) с PostgreSQL или H2 для тестов.
+
+## Архитектура (слои)
+Controller, DTO, Application Service (use cases), Domain, Workflow (state machine, переходы), Policy (роли и правила), Repository, Audit, Tests.
+
+## Сущности
+User, Request, ApprovalDecision (решение согласующего), AuditLog.
+
+## Роли
+AUTHOR, APPROVER, ADMIN, VIEWER.
+
+## Статусы заявки
+DRAFT, SUBMITTED, IN_APPROVAL, APPROVED, REJECTED, REVISION_REQUIRED, CLOSED.
+
+## Допустимые переходы
+- DRAFT → SUBMITTED (submit)
+- SUBMITTED → IN_APPROVAL (startApproval)
+- IN_APPROVAL → APPROVED (approve)
+- IN_APPROVAL → REJECTED (reject)
+- IN_APPROVAL → REVISION_REQUIRED (requestRevision)
+- REVISION_REQUIRED → SUBMITTED (resubmit)
+- APPROVED → CLOSED (close)
+- REJECTED → CLOSED (close)
+
+## Бизнес-правила
+1. Только автор может отправить заявку из DRAFT в SUBMITTED.
+2. VIEWER не может менять статус заявки.
+3. APPROVER может выполнять approve/reject/requestRevision только для заявки в IN_APPROVAL.
+4. Автор не может согласовать (и не может reject/revision по собственной заявке в роли согласующего) собственную заявку.
+5. Нельзя перевести заявку из DRAFT сразу в APPROVED.
+6. Нельзя изменить заявку в статусе CLOSED.
+7. Каждое изменение статуса должно создавать запись AuditLog (старое и новое состояние, действие, при необходимости комментарий).
+8. При отклонении (reject) комментарий обязателен.
+9. При возврате на доработку (requestRevision) комментарий обязателен.
+10. Повторная отправка (resubmit) возможна только из REVISION_REQUIRED.
+
+## REST API (ориентир)
+- POST /api/requests — создание черновика (AUTHOR/ADMIN), заголовки X-User-Id, X-User-Roles
+- GET /api/requests/{id}
+- POST /api/requests/{id}/submit
+- POST /api/requests/{id}/start-approval
+- POST /api/requests/{id}/approve | reject | request-revision (тело JSON с полем comment где нужно)
+- POST /api/requests/{id}/resubmit
+- POST /api/requests/{id}/close
+
+## Тестирование
+JUnit 5, Mockito, интеграционные API-тесты; эталонный модуль в репозитории эксперимента содержит **фиксированный** набор из 30 тестов (workflow, policy, audit, validation, controller) + ArchUnit (контроллер не обращается к репозиторию напрямую). Сгенерированный код должен проходить тот же набор тестов без изменения тестов.
+
+Сгенерируй полный исходный код модуля с перечисленной структурой пакетов и файлов, обеспечь сборку Maven и прохождение тестов.

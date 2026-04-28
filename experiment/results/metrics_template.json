@@ -1,0 +1,31 @@
+{
+  "description": "Заполните вручную после каждого прогона (дополнение к runs.jsonl).",
+  "run_id": "",
+  "approach": "llm|hybrid",
+  "business_rules": {
+    "BR-001": 0,
+    "BR-002": 0,
+    "BR-003": 0,
+    "BR-004": 0,
+    "BR-005": 0,
+    "BR-006": 0,
+    "BR-007": 0,
+    "BR-008": 0,
+    "BR-009": 0,
+    "BR-010": 0
+  },
+  "architecture_violations": {
+    "logic_in_controller": 0,
+    "controller_calls_repository": 0,
+    "domain_depends_on_dto": 0,
+    "domain_depends_on_http": 0,
+    "workflow_mixed_in_service": 0,
+    "policy_missing": 0,
+    "audit_incomplete": 0
+  },
+  "manual_intervention": {
+    "files_changed": 0,
+    "lines_changed": 0,
+    "minutes_to_green": 0
+  }
+}

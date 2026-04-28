@@ -1,0 +1,11 @@
+Run,Approach,Build,TestsPassedPercent,BusinessRulesPercent,ArchitectureViolations,ManualFixLines,TimeToGreenSec
+1,LLM,Нет,90.32,0.0,1,12,36.25
+2,LLM,Нет,96.77,0.0,2,38,35.37
+3,LLM,Да,100.0,100.0,1,17,35.33
+4,LLM,Нет,87.1,0.0,1,1,35.69
+5,LLM,Нет,100.0,0.0,2,1,35.54
+1,HYBRID,Да,100.0,100.0,0,0,0.0
+2,HYBRID,Да,100.0,100.0,0,0,0.0
+3,HYBRID,Да,100.0,100.0,0,0,0.0
+4,HYBRID,Да,100.0,100.0,0,0,0.0
+5,HYBRID,Да,100.0,100.0,0,0,0.0

@@ -1,0 +1,102 @@
+[
+  {
+    "run": 1,
+    "approach": "LLM",
+    "build_ok": false,
+    "tests_pass_percent": 90.32,
+    "business_rules_percent": 0.0,
+    "arch_violations": 1,
+    "manual_fix_lines": 12,
+    "time_to_green_sec": 35.62
+  },
+  {
+    "run": 2,
+    "approach": "LLM",
+    "build_ok": false,
+    "tests_pass_percent": 96.77,
+    "business_rules_percent": 0.0,
+    "arch_violations": 2,
+    "manual_fix_lines": 38,
+    "time_to_green_sec": 34.77
+  },
+  {
+    "run": 3,
+    "approach": "LLM",
+    "build_ok": true,
+    "tests_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 1,
+    "manual_fix_lines": 17,
+    "time_to_green_sec": 34.42
+  },
+  {
+    "run": 4,
+    "approach": "LLM",
+    "build_ok": false,
+    "tests_pass_percent": 87.1,
+    "business_rules_percent": 0.0,
+    "arch_violations": 1,
+    "manual_fix_lines": 4,
+    "time_to_green_sec": 34.86
+  },
+  {
+    "run": 5,
+    "approach": "LLM",
+    "build_ok": false,
+    "tests_pass_percent": 100.0,
+    "business_rules_percent": 0.0,
+    "arch_violations": 2,
+    "manual_fix_lines": 1,
+    "time_to_green_sec": 34.04
+  },
+  {
+    "run": 1,
+    "approach": "HYBRID",
+    "build_ok": true,
+    "tests_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0
+  },
+  {
+    "run": 2,
+    "approach": "HYBRID",
+    "build_ok": true,
+    "tests_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0
+  },
+  {
+    "run": 3,
+    "approach": "HYBRID",
+    "build_ok": true,
+    "tests_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0
+  },
+  {
+    "run": 4,
+    "approach": "HYBRID",
+    "build_ok": true,
+    "tests_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0
+  },
+  {
+    "run": 5,
+    "approach": "HYBRID",
+    "build_ok": true,
+    "tests_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0
+  }
+]

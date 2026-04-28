@@ -1,0 +1,205 @@
+module:
+  name: request-approval
+  description: Модуль согласования заявок (промежуточный эксперимент)
+  architecture:
+    layers:
+      - controller
+      - dto
+      - application_service
+      - domain
+      - workflow
+      - policy
+      - repository
+      - audit
+      - tests
+
+entities:
+  - name: Request
+    fields:
+      - name: id
+        type: uuid
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+      - name: authorId
+        type: uuid
+      - name: status
+        type: enum
+        values:
+          - DRAFT
+          - SUBMITTED
+          - IN_APPROVAL
+          - APPROVED
+          - REJECTED
+          - REVISION_REQUIRED
+          - CLOSED
+  - name: User
+    fields:
+      - name: id
+        type: uuid
+      - name: username
+        type: string
+  - name: ApprovalDecision
+    description: Решение согласующего (value object / DTO)
+    fields:
+      - name: requestId
+        type: uuid
+      - name: approverId
+        type: uuid
+      - name: action
+        type: string
+      - name: comment
+        type: string
+  - name: AuditLog
+    fields:
+      - name: id
+        type: uuid
+      - name: requestId
+        type: uuid
+      - name: actorId
+        type: uuid
+      - name: action
+        type: string
+      - name: oldStatus
+        type: enum
+      - name: newStatus
+        type: enum
+      - name: comment
+        type: text
+      - name: createdAt
+        type: instant
+
+roles:
+  - AUTHOR
+  - APPROVER
+  - ADMIN
+  - VIEWER
+
+transitions:
+  - action: submit
+    from: DRAFT
+    to: SUBMITTED
+    allowedRoles:
+      - AUTHOR
+    guards:
+      - onlyAuthorCanSubmit
+  - action: startApproval
+    from: SUBMITTED
+    to: IN_APPROVAL
+    allowedRoles:
+      - APPROVER
+      - ADMIN
+  - action: approve
+    from: IN_APPROVAL
+    to: APPROVED
+    allowedRoles:
+      - APPROVER
+      - ADMIN
+    guards:
+      - approverCannotBeAuthor
+  - action: reject
+    from: IN_APPROVAL
+    to: REJECTED
+    allowedRoles:
+      - APPROVER
+      - ADMIN
+    guards:
+      - commentRequired
+  - action: requestRevision
+    from: IN_APPROVAL
+    to: REVISION_REQUIRED
+    allowedRoles:
+      - APPROVER
+      - ADMIN
+    guards:
+      - commentRequired
+  - action: resubmit
+    from: REVISION_REQUIRED
+    to: SUBMITTED
+    allowedRoles:
+      - AUTHOR
+    guards:
+      - onlyAuthorCanSubmit
+      - onlyFromRevisionRequired
+  - action: close
+    from: APPROVED
+    to: CLOSED
+    allowedRoles:
+      - ADMIN
+  - action: close
+    from: REJECTED
+    to: CLOSED
+    allowedRoles:
+      - ADMIN
+
+businessRules:
+  - id: BR-001
+    description: Только автор может отправить заявку из DRAFT в SUBMITTED
+  - id: BR-002
+    description: VIEWER не может менять статус заявки
+  - id: BR-003
+    description: APPROVER может согласовать только заявку в IN_APPROVAL
+  - id: BR-004
+    description: Автор не может согласовать собственную заявку
+  - id: BR-005
+    description: Нельзя перевести заявку из DRAFT сразу в APPROVED
+  - id: BR-006
+    description: Нельзя изменить заявку в статусе CLOSED
+  - id: BR-007
+    description: Каждое изменение статуса создаёт запись AuditLog
+  - id: BR-008
+    description: При отклонении комментарий обязателен
+  - id: BR-009
+    description: При возврате на доработку комментарий обязателен
+  - id: BR-010
+    description: Повторная отправка только из REVISION_REQUIRED
+
+expectedArtifacts:
+  controller:
+    - RequestController.java
+    - ApprovalController.java
+  dto:
+    - CreateRequestDto.java
+    - RequestResponseDto.java
+    - ApprovalDecisionDto.java
+  application:
+    - CreateRequestUseCase.java
+    - SubmitRequestUseCase.java
+    - StartApprovalUseCase.java
+    - ApproveRequestUseCase.java
+    - RejectRequestUseCase.java
+    - RequestRevisionUseCase.java
+    - ResubmitRequestUseCase.java
+    - CloseRequestUseCase.java
+    - GetRequestUseCase.java
+    - RequestLifecycleService.java
+  domain:
+    - Request.java
+    - RequestStatus.java
+    - Role.java
+    - User.java
+    - ApprovalDecision.java
+    - AuditLog.java
+  workflow:
+    - RequestStateMachine.java
+    - TransitionValidator.java
+    - IllegalTransitionException.java
+  policy:
+    - RequestAccessPolicy.java
+    - ApprovalPolicy.java
+    - PolicyViolationException.java
+  repository:
+    - RequestRepository.java
+    - AuditLogRepository.java
+    - UserRepository.java
+  audit:
+    - AuditService.java
+  tests:
+    - RequestWorkflowTest.java
+    - RequestPolicyTest.java
+    - RequestAuditTest.java
+    - RequestValidationTest.java
+    - RequestControllerTest.java
+    - ArchitectureLayerTest.java

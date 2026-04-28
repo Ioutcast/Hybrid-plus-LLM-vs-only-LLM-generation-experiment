@@ -1,0 +1,143 @@
+[
+  {
+    "approach": "llm",
+    "run": 1,
+    "build_ok": false,
+    "tests_total": 31,
+    "tests_passed": 28,
+    "test_pass_percent": 90.32,
+    "business_rules_percent": 0.0,
+    "arch_violations": 1,
+    "manual_fix_lines": 12,
+    "time_to_green_sec": 36.25,
+    "initial_failed_tests": [
+      "p08_authorCannotRejectOwnRequest",
+      "v03_revisionMissingComment_badRequest",
+      "v02_rejectBlankComment_badRequest"
+    ]
+  },
+  {
+    "approach": "llm",
+    "run": 2,
+    "build_ok": false,
+    "tests_total": 31,
+    "tests_passed": 30,
+    "test_pass_percent": 96.77,
+    "business_rules_percent": 0.0,
+    "arch_violations": 2,
+    "manual_fix_lines": 38,
+    "time_to_green_sec": 35.37,
+    "initial_failed_tests": [
+      "p05_onlyAdminCanClose"
+    ]
+  },
+  {
+    "approach": "llm",
+    "run": 3,
+    "build_ok": true,
+    "tests_total": 31,
+    "tests_passed": 31,
+    "test_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 1,
+    "manual_fix_lines": 17,
+    "time_to_green_sec": 35.33,
+    "initial_failed_tests": []
+  },
+  {
+    "approach": "llm",
+    "run": 4,
+    "build_ok": false,
+    "tests_total": 31,
+    "tests_passed": 27,
+    "test_pass_percent": 87.1,
+    "business_rules_percent": 0.0,
+    "arch_violations": 1,
+    "manual_fix_lines": 1,
+    "time_to_green_sec": 35.69,
+    "initial_failed_tests": [
+      "a01_submitWritesAudit",
+      "a04_rejectWritesAuditWithComment",
+      "a03_eachTransitionAddsRow",
+      "a02_approveWritesOldAndNewStatus"
+    ]
+  },
+  {
+    "approach": "llm",
+    "run": 5,
+    "build_ok": false,
+    "tests_total": 31,
+    "tests_passed": 31,
+    "test_pass_percent": 100.0,
+    "business_rules_percent": 0.0,
+    "arch_violations": 2,
+    "manual_fix_lines": 1,
+    "time_to_green_sec": 35.54,
+    "initial_failed_tests": []
+  },
+  {
+    "approach": "hybrid",
+    "run": 1,
+    "build_ok": true,
+    "tests_total": 31,
+    "tests_passed": 31,
+    "test_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0,
+    "initial_failed_tests": []
+  },
+  {
+    "approach": "hybrid",
+    "run": 2,
+    "build_ok": true,
+    "tests_total": 31,
+    "tests_passed": 31,
+    "test_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0,
+    "initial_failed_tests": []
+  },
+  {
+    "approach": "hybrid",
+    "run": 3,
+    "build_ok": true,
+    "tests_total": 31,
+    "tests_passed": 31,
+    "test_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0,
+    "initial_failed_tests": []
+  },
+  {
+    "approach": "hybrid",
+    "run": 4,
+    "build_ok": true,
+    "tests_total": 31,
+    "tests_passed": 31,
+    "test_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0,
+    "initial_failed_tests": []
+  },
+  {
+    "approach": "hybrid",
+    "run": 5,
+    "build_ok": true,
+    "tests_total": 31,
+    "tests_passed": 31,
+    "test_pass_percent": 100.0,
+    "business_rules_percent": 100.0,
+    "arch_violations": 0,
+    "manual_fix_lines": 0,
+    "time_to_green_sec": 0.0,
+    "initial_failed_tests": []
+  }
+]
